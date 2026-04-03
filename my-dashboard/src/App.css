@@ -1,0 +1,480 @@
+/* --- 1. CORE VARIABLES & THEMES --- */
+:root {
+  --accent: #6366f1;
+  --income: #10b981;
+  --expense: #f43f5e;
+}
+
+/* DARK THEME: Force white text and high-contrast surfaces */
+.dark {
+  --bg-main: #020617;
+  --bg-card: #1e293b;
+  --bg-side: #0f172a;
+  --text: #ffffff; /* Global White Text */
+  --text-dim: #94a3b8;
+  --border: rgba(255, 255, 255, 0.1);
+  --shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.5);
+}
+
+/* LIGHT THEME: Force dark text and clean surfaces */
+.light {
+  --bg-main: #f1f5f9;
+  --bg-card: #ffffff;
+  --bg-side: #ffffff;
+  --text: #0f172a; /* Global Dark Text */
+  --text-dim: #64748b;
+  --border: #e2e8f0;
+  --shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+/* --- 2. GLOBAL THEME OVERRIDES --- */
+body { 
+  margin: 0; 
+  font-family: 'Inter', sans-serif; 
+  background: var(--bg-main); 
+  color: var(--text); 
+  transition: background 0.3s, color 0.3s;
+}
+
+/* Force all text elements to respect the theme color */
+.dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6, 
+.dark p, .dark span, .dark div, .dark td, .dark th, .dark label, .dark input, .dark select {
+  color: #ffffff !important;
+}
+
+.light h1, .light h2, .light h3, .light h4, .light h5, .light h6, 
+.light p, .light span, .light div, .light td, .light th, .light label {
+  color: #0f172a !important;
+}
+
+/* Muted text overrides */
+.dark .text-dim, .dark .tx-date-dim, .dark .sc-label, .dark .filter-label {
+  color: var(--text-dim) !important;
+}
+
+.app-container { 
+  display: flex; 
+  min-height: 100vh; 
+  background: var(--bg-main); 
+}
+
+/* --- 3. SIDEBAR --- */
+.sidebar { 
+  width: 260px; 
+  background: var(--bg-side); 
+  border-right: 1px solid var(--border); 
+  display: flex; 
+  flex-direction: column; 
+  justify-content: space-between; 
+  padding: 30px 20px; 
+  position: sticky; 
+  top: 0; 
+  height: 100vh; 
+}
+
+.logo { 
+  display: flex; 
+  align-items: center; 
+  gap: 12px; 
+  font-size: 1.4rem; 
+  font-weight: 800; 
+  margin-bottom: 40px; 
+}
+
+.logo span span { color: var(--accent); }
+
+.logo-icon { 
+  background: var(--accent); 
+  color: white !important; 
+  padding: 8px; 
+  border-radius: 10px; 
+  display: flex;
+  align-items: center;
+}
+
+.nav-item { 
+  display: flex; 
+  align-items: center; 
+  gap: 12px; 
+  padding: 12px; 
+  border-radius: 12px; 
+  color: var(--text-dim); 
+  cursor: pointer; 
+  margin-bottom: 5px; 
+  transition: 0.2s;
+}
+
+.nav-item.active { 
+  background: rgba(99, 102, 241, 0.1); 
+  color: var(--accent) !important; 
+  font-weight: 600; 
+}
+
+.sidebar-bottom { 
+  border-top: 1px solid var(--border); 
+  padding-top: 25px; 
+  display: flex; 
+  flex-direction: column; 
+  gap: 10px; 
+}
+
+.theme-pill { 
+  background: var(--bg-card); 
+  border: 1px solid var(--border); 
+  padding: 10px; 
+  border-radius: 10px; 
+  color: var(--text); 
+  cursor: pointer; 
+  font-size: 0.8rem; 
+  font-weight: 700; 
+  text-align: center; 
+  text-transform: uppercase;
+}
+
+.logout-btn { 
+  display: flex; 
+  align-items: center; 
+  gap: 12px; 
+  color: var(--expense) !important; 
+  padding: 10px; 
+  cursor: pointer; 
+}
+
+/* --- 4. CONTENT AREA & HEADER --- */
+.content-area { 
+  flex: 1; 
+  padding: 40px; 
+  display: flex;
+  flex-direction: column;
+}
+
+.main-header { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  margin-bottom: 40px; 
+  gap: 30px; 
+}
+
+.filter-system {
+  display: flex;
+  align-items: center;
+  gap: 24px; 
+  flex: 1;
+}
+
+.search-box { 
+  position: relative; 
+  width: 100%;
+  max-width: 300px; 
+}
+
+.search-box input { 
+  width: 100%; 
+  padding: 12px 15px 12px 45px; 
+  border-radius: 14px; 
+  border: 1px solid var(--border); 
+  background: var(--bg-card); 
+  color: var(--text) !important; 
+  outline: none; 
+}
+
+.search-box svg { 
+  position: absolute; 
+  left: 15px; 
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-dim); 
+}
+
+.filter-select-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg-card);
+  padding: 4px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.filter-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+
+.glass-select { 
+  background: transparent; 
+  color: var(--text) !important; 
+  border: none; 
+  cursor: pointer; 
+  outline: none; 
+  font-weight: 700;
+  padding: 8px 0;
+}
+
+.header-actions { 
+  display: flex; 
+  align-items: center; 
+  gap: 20px; 
+}
+
+.role-pills { 
+  background: var(--bg-card); 
+  padding: 5px; 
+  border-radius: 12px; 
+  border: 1px solid var(--border); 
+  display: flex; 
+}
+
+.role-pills button { 
+  border: none; 
+  background: transparent; 
+  padding: 8px 16px; 
+  border-radius: 8px; 
+  color: var(--text-dim); 
+  cursor: pointer; 
+  font-weight: 600; 
+}
+
+.role-pills button.active { 
+  background: var(--bg-main); 
+  color: var(--accent) !important; 
+}
+
+.btn-primary { 
+  background: var(--accent); 
+  color: white !important; 
+  border: none; 
+  padding: 12px 24px; 
+  border-radius: 14px; 
+  cursor: pointer; 
+  font-weight: 700; 
+  display: flex; 
+  align-items: center;
+  gap: 8px; 
+}
+
+/* --- 5. STAT CARDS --- */
+.stats-grid { 
+  display: grid; 
+  grid-template-columns: repeat(3, 1fr); 
+  gap: 25px; 
+  margin-bottom: 35px; 
+}
+
+.stat-card { 
+  background: var(--bg-card); 
+  padding: 25px; 
+  border-radius: 24px; 
+  border: 1px solid var(--border); 
+  display: flex; 
+  align-items: center; 
+  gap: 20px; 
+  box-shadow: var(--shadow); 
+}
+
+.sc-icon-box { 
+  background: var(--bg-main); 
+  padding: 15px; 
+  border-radius: 18px; 
+  display: flex;
+}
+
+.inc .sc-icon-box { color: var(--income); }
+.exp .sc-icon-box { color: var(--expense); }
+
+.sc-label { color: var(--text-dim) !important; font-size: 0.85rem; }
+.sc-value { font-size: 1.6rem; margin: 5px 0 0; font-weight: 800; color: var(--text) !important; }
+
+/* --- 6. DASHBOARD PANELS & TABLES --- */
+.dashboard-layout { 
+  display: grid; 
+  grid-template-columns: 2fr 1fr; 
+  gap: 30px; 
+}
+
+.glass-panel { 
+  background: var(--bg-card); 
+  padding: 25px; 
+  border-radius: 24px; 
+  border: 1px solid var(--border); 
+  box-shadow: var(--shadow); 
+}
+
+.panel-title { 
+  margin: 0 0 20px; 
+  display: flex; 
+  align-items: center; 
+  gap: 10px; 
+  font-weight: 700;
+  color: var(--text) !important;
+}
+
+/* ABSOLUTE FORCE FIX FOR WHITE TABLE HEADER */
+.table-container {
+  background: transparent !important;
+  overflow-x: auto;
+}
+
+.table-container table { 
+  width: 100%; 
+  border-collapse: separate; 
+  border-spacing: 0 10px; 
+  background: transparent !important;
+}
+
+.table-container thead, 
+.table-container thead tr, 
+.table-container thead th {
+  background: var(--bg-card) !important; 
+  background-color: var(--bg-card) !important;
+  color: var(--text) !important; 
+  padding: 12px 20px;
+  text-align: left;
+  font-weight: 700;
+  border-bottom: 1px solid var(--border);
+}
+
+.tx-bar-row { background: var(--bg-main); transition: 0.2s; }
+.tx-bar-row td { padding: 18px 20px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.tx-bar-row td:first-child { border-left: 1px solid var(--border); border-radius: 16px 0 0 16px; }
+.tx-bar-row td:last-child { border-right: 1px solid var(--border); border-radius: 0 16px 16px 0; }
+
+.tx-badge { font-size: 0.65rem; font-weight: 800; text-transform: uppercase; padding: 3px 8px; border-radius: 6px; }
+.tx-badge.income { background: rgba(16, 185, 129, 0.1); color: var(--income) !important; }
+.tx-badge.expense { background: rgba(244, 63, 94, 0.1); color: var(--expense) !important; }
+
+.tx-date-dim { color: var(--text-dim) !important; }
+
+.tx-amount-bold { font-weight: 800; text-align: right; }
+.tx-amount-bold.income { color: var(--income) !important; }
+.tx-amount-bold.expense { color: var(--expense) !important; }
+
+/* NEW: Sort Amount Button Styling */
+.sort-controls button {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text) !important;
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+.sort-controls button:hover {
+  background: rgba(99, 102, 241, 0.1);
+  border-color: var(--accent);
+  color: var(--accent) !important;
+}
+
+/* --- 7. INSIGHTS & CHARTS --- */
+.chart-h { height: 300px; width: 100%; }
+.pie-h { height: 220px; width: 100%; }
+
+.insights-box { display: flex; flex-direction: column; gap: 20px; }
+.insight-item p { color: var(--text-dim) !important; font-size: 0.8rem; margin: 0 0 5px 0; }
+.insight-item h4 { margin: 0; font-size: 1.2rem; font-weight: 800; color: var(--text) !important; }
+
+.progress-bar { 
+  background: var(--bg-main); 
+  height: 8px; 
+  border-radius: 10px; 
+  margin-top: 10px; 
+  overflow: hidden; 
+}
+
+.progress-bar .fill { 
+  background: var(--accent); 
+  height: 100%; 
+}
+
+/* --- 8. FOOTER --- */
+.app-footer {
+  margin-top: auto;
+  padding: 40px 0 20px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--text) !important; 
+  font-size: 0.85rem;
+}
+
+.footer-links { display: flex; gap: 20px; }
+.footer-links span { cursor: pointer; transition: 0.2s; color: var(--text-dim) !important; }
+.footer-links span:hover { color: var(--accent) !important; }
+
+/* --- 9. MODAL --- */
+.modal-overlay { 
+  position: fixed; 
+  inset: 0; 
+  background: rgba(0,0,0,0.8); 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  z-index: 1000; 
+  backdrop-filter: blur(4px); 
+}
+
+.modal-box { 
+  background: var(--bg-card); 
+  width: 400px; 
+  padding: 30px; 
+  border-radius: 24px; 
+  border: 1px solid var(--border); 
+}
+
+.modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
+.modal-head h3 { color: var(--text) !important; }
+.close-btn { color: var(--text-dim); cursor: pointer; }
+
+.input-group { margin-bottom: 15px; }
+.input-group label { display: block; margin-bottom: 8px; font-size: 0.85rem; color: var(--text-dim) !important; }
+.input-group input, .input-group select { 
+  width: 100%; 
+  background: var(--bg-main); 
+  border: 1px solid var(--border); 
+  padding: 12px; 
+  border-radius: 12px; 
+  color: var(--text) !important; 
+  outline: none; 
+}
+
+.save-btn { 
+  width: 100%; 
+  background: var(--accent); 
+  border: none; 
+  padding: 14px; 
+  border-radius: 12px; 
+  color: white !important; 
+  font-weight: 800; 
+  cursor: pointer; 
+}
+
+/* --- 10. RESPONSIVE --- */
+@media (max-width: 1100px) {
+  .dashboard-layout { grid-template-columns: 1fr; }
+  .sidebar { width: 80px; padding: 20px 10px; }
+  .sidebar .logo span, .sidebar .nav-item span, .sidebar .theme-pill, .sidebar .logout-btn span { display: none; }
+}
+
+@media (max-width: 768px) {
+  .stats-grid { grid-template-columns: 1fr; }
+  .main-header { flex-direction: column; align-items: stretch; gap: 20px; }
+  .app-footer { flex-direction: column; gap: 15px; text-align: center; }
+  .filter-system { flex-direction: column; align-items: stretch; }
+  .search-box { max-width: none; }
+}
+
+/* UTILS */
+.flex-between { display: flex; justify-content: space-between; align-items: center; }
+.text-right { text-align: right; }
+.mt-6 { margin-top: 24px; }
