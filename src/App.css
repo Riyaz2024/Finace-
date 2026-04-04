@@ -43,8 +43,14 @@ body {
   transition: background 0.3s, color 0.3s;
 }
 
-/* Force all text elements to respect the theme color - MODIFIED to exclude chart tooltips */
-.app-container.dark :is(h1, h2, h3, h4, h5, h6, p, span, div, td, th, label, input, select):not([class*="recharts-tooltip"]):not([class*="chartjs"]) {
+/* Force all text elements to respect the theme color - MODIFIED to exclude chart tooltips and options */
+.app-container.dark :is(h1, h2, h3, h4, h5, h6, p, span, div, td, th, label, input, select):not([class*="recharts-tooltip"]):not([class*="chartjs"]):not(option) {
+  color: #ffffff !important;
+}
+
+/* Specific fix for Select Options in Dark Mode to prevent invisible text */
+.app-container.dark select option {
+  background-color: #1e293b !important; /* Force dark background for the dropdown list */
   color: #ffffff !important;
 }
 
@@ -219,6 +225,12 @@ body {
   outline: none; 
   font-weight: 700;
   padding: 8px 0;
+}
+
+/* Ensures the dropdown list is visible and styled in dark mode */
+.app-container.dark .glass-select option {
+  background: #1e293b;
+  color: white;
 }
 
 .header-actions { 
@@ -489,3 +501,28 @@ body {
 .flex-between { display: flex; justify-content: space-between; align-items: center; }
 .text-right { text-align: right; }
 .mt-6 { margin-top: 24px; }
+
+/* --- 11. SCROLLBAR STYLING --- */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-main);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-dim);
+}
+
+/* Firefox Support */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) var(--bg-main);
+}
