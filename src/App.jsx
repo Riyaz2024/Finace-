@@ -66,6 +66,7 @@ const App = () => {
     });
   }, [transactions, search, filterType, role, sortConfig]);
 
+  // DERIVED STATE: Calculation for Net, Income, Expenses, and Savings Rate
   const totals = useMemo(() => {
     const inc = transactions.filter(t => t.type === 'income').reduce((a, b) => a + b.amount, 0);
     const exp = transactions.filter(t => t.type === 'expense').reduce((a, b) => a + b.amount, 0);
@@ -78,6 +79,7 @@ const App = () => {
     };
   }, [transactions]);
 
+  // DERIVED STATE: Group expenses by category for Pie Chart and Insights
   const categoryData = useMemo(() => {
     const data = {};
     transactions.filter(t => t.type === 'expense').forEach(t => {
@@ -88,6 +90,7 @@ const App = () => {
 
   const chartData = useMemo(() => {
     let bal = 0;
+    // We reverse a copy to calculate cumulative balance correctly
     return [...transactions].reverse().map(t => {
       bal += t.type === 'income' ? t.amount : -t.amount;
       return { date: t.date, balance: bal };
@@ -260,11 +263,17 @@ const App = () => {
                 <div className="insight-item">
                   <p>Savings Rate</p>
                   <h4>{totals.savingsRate}%</h4>
-                  <div className="progress-bar"><div className="fill" style={{width: `${totals.savingsRate}%`}}></div></div>
+                  <div className="progress-bar">
+                    <div className="fill" style={{width: `${totals.savingsRate}%`, transition: '0.3s'}}></div>
+                  </div>
                 </div>
                 <div className="insight-item">
                   <p>Top Expense</p>
-                  <h4>{categoryData.length > 0 ? [...categoryData].sort((a,b) => b.value - a.value)[0].name : 'N/A'}</h4>
+                  <h4>
+                    {categoryData.length > 0 
+                      ? [...categoryData].sort((a,b) => b.value - a.value)[0].name 
+                      : 'N/A'}
+                  </h4>
                 </div>
               </div>
             </div>
@@ -273,6 +282,11 @@ const App = () => {
 
         <footer className="app-footer">
           <p>© 2024 FinDash. Crafted with <Heart size={14} fill="#f43f5e" color="#f43f5e" /> for Screening Assignment.</p>
+          <div className="footer-links">
+            <span>Privacy Policy</span>
+            <span>Terms of Service</span>
+            <span>Support</span>
+          </div>
         </footer>
 
         {showModal && (
