@@ -1,0 +1,261 @@
+/* --- 1. CORE VARIABLES & THEMES --- */
+:root {
+--accent: #6366f1;
+--income: #10b981;
+--expense: #f43f5e;
+--bg-main: #020617;
+--bg-card: #1e293b;
+--bg-side: #0f172a;
+--text: #ffffff;
+--text-dim: #94a3b8;
+--border: rgba(255, 255, 255, 0.1);
+--shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.5);
+}
+
+/* DARK THEME */
+.app-container.dark {
+--bg-main: #020617;
+--bg-card: #1e293b;
+--bg-side: #0f172a;
+--text: #ffffff;
+--text-dim: #94a3b8;
+--border: rgba(255, 255, 255, 0.1);
+--shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.5);
+}
+
+/* LIGHT THEME */
+.app-container.light {
+--bg-main: #f1f5f9;
+--bg-card: #ffffff;
+--bg-side: #ffffff;
+--text: #0f172a;
+--text-dim: #64748b;
+--border: #e2e8f0;
+--shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+/* --- GLOBAL --- */
+body {
+margin: 0;
+font-family: 'Inter', sans-serif;
+background: var(--bg-main);
+color: var(--text);
+}
+
+/* FIXED: Removed div override */
+.app-container.dark h1,
+.app-container.dark h2,
+.app-container.dark h3,
+.app-container.dark h4,
+.app-container.dark h5,
+.app-container.dark h6,
+.app-container.dark p,
+.app-container.dark span,
+.app-container.dark td,
+.app-container.dark th,
+.app-container.dark label {
+color: var(--text);
+}
+
+.app-container.light h1,
+.app-container.light h2,
+.app-container.light h3,
+.app-container.light h4,
+.app-container.light h5,
+.app-container.light h6,
+.app-container.light p,
+.app-container.light span,
+.app-container.light td,
+.app-container.light th,
+.app-container.light label {
+color: var(--text);
+}
+
+/* MUTED */
+.text-dim, .tx-date-dim, .sc-label, .filter-label {
+color: var(--text-dim);
+}
+
+/* --- LAYOUT --- */
+.app-container {
+display: flex;
+min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+width: 260px;
+background: var(--bg-side);
+border-right: 1px solid var(--border);
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+padding: 30px 20px;
+position: sticky;
+top: 0;
+height: 100vh;
+}
+
+.logo {
+display: flex;
+align-items: center;
+gap: 12px;
+font-size: 1.4rem;
+font-weight: 800;
+margin-bottom: 40px;
+}
+
+.logo span span { color: var(--accent); }
+
+.logo-icon {
+background: var(--accent);
+color: white;
+padding: 8px;
+border-radius: 10px;
+display: flex;
+}
+
+/* NAV */
+.nav-item {
+display: flex;
+align-items: center;
+gap: 12px;
+padding: 12px;
+border-radius: 12px;
+color: var(--text-dim);
+cursor: pointer;
+}
+
+.nav-item.active {
+background: rgba(99, 102, 241, 0.1);
+color: var(--accent);
+}
+
+/* SIDEBAR BOTTOM */
+.sidebar-bottom {
+border-top: 1px solid var(--border);
+padding-top: 25px;
+display: flex;
+flex-direction: column;
+gap: 10px;
+}
+
+.theme-pill {
+background: var(--bg-card);
+border: 1px solid var(--border);
+padding: 10px;
+border-radius: 10px;
+cursor: pointer;
+font-weight: 700;
+}
+
+.logout-btn {
+display: flex;
+align-items: center;
+gap: 12px;
+color: var(--expense);
+cursor: pointer;
+}
+
+/* CONTENT */
+.content-area {
+flex: 1;
+padding: 40px;
+display: flex;
+flex-direction: column;
+}
+
+/* HEADER */
+.main-header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 40px;
+}
+
+/* SEARCH */
+.search-box input {
+width: 100%;
+padding: 12px;
+border-radius: 14px;
+border: 1px solid var(--border);
+background: var(--bg-card);
+}
+
+/* BUTTON */
+.btn-primary {
+background: var(--accent);
+color: white;
+border: none;
+padding: 12px 24px;
+border-radius: 14px;
+cursor: pointer;
+}
+
+/* TABLE */
+.table-container table {
+width: 100%;
+border-collapse: separate;
+}
+
+.tx-bar-row {
+background: var(--bg-main);
+}
+
+/* MODAL FIX */
+.modal-overlay {
+position: fixed;
+inset: 0;
+background: rgba(0,0,0,0.8);
+display: flex;
+align-items: center;
+justify-content: center;
+z-index: 9999;
+}
+
+.modal-box {
+background: var(--bg-card);
+width: 400px;
+padding: 30px;
+border-radius: 24px;
+}
+
+/* FORM */
+.input-group input,
+.input-group select {
+width: 100%;
+background: var(--bg-main);
+border: 1px solid var(--border);
+padding: 12px;
+border-radius: 12px;
+}
+
+.save-btn {
+width: 100%;
+background: var(--accent);
+border: none;
+padding: 14px;
+border-radius: 12px;
+color: white;
+font-weight: 800;
+cursor: pointer;
+}
+
+/* FOOTER */
+.app-footer {
+margin-top: auto;
+padding: 40px 0 20px;
+border-top: 1px solid var(--border);
+display: flex;
+justify-content: space-between;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+.stats-grid { grid-template-columns: 1fr; }
+}
+
+/* SAFETY FIX */
+button {
+pointer-events: auto;
+}
